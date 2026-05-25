@@ -1,197 +1,189 @@
-# Crystal Heaven — Interior Design App (PHP + MySQL)
+# Crystal Heaven 🏛✨
+### An Interior Design Marketplace — Built with PHP & MySQL
 
-A multi-page PHP version of the Crystal Heaven interior design app, designed
-to run on **XAMPP** (Apache + MySQL + PHP 7.4+).
+![PHP](https://img.shields.io/badge/PHP-7.4+-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
+![XAMPP](https://img.shields.io/badge/XAMPP-Ready-FB7A24?logo=apache&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-The frontend uses PHP to ensure robustness and efficiency.The
-backend uses MySQL via PDO. Each visitor (logged-in or guest) gets their
-**own favorites and cart**, scoped via a persistent cookie token.
-
----
-
-## 1. Requirements
-
-- [XAMPP](https://www.apachefriends.org/) with **PHP 7.4+** and **MySQL/MariaDB**
-- A modern browser
+A full-stack web application where customers can explore interior designs, shop furniture, book designers, and manage their cart & favorites — all with a multi-role authentication system.
 
 ---
 
-## 2. Installation
+## 📸 Screenshots
 
-### Step 1 — Copy the project
+### 🏠 Customer Pages
+| Home | Explore Designs | Shop |
+|------|----------------|------|
+| ![Home](screenshots/home.png) | ![Explore](screenshots/explore.png) | ![Shop](screenshots/shop.png) |
 
-Copy the entire `crystal_heaven/` folder into your XAMPP `htdocs` directory:
+| Favourites | Cart | Slot Booking |
+|-----------|------|--------------|
+| ![Favourites](screenshots/favourite.png) | ![Cart](screenshots/cart.png) | ![Booking](screenshots/slotBooking.png) |
 
+### 🎨 Designer Pages
+| Designer Dashboard | My Designs | Bookings Detail |
+|-------------------|------------|-----------------|
+| ![Designer Dashboard](screenshots/designerDashboard.png) | ![Designer Designs](screenshots/designerDesigns.png) | ![Designer Bookings](screenshots/designerBookingsDetail.png) |
+
+### 🔧 Admin Pages
+| Admin Dashboard | User Management | Product Management |
+|----------------|-----------------|-------------------|
+| ![Admin Dashboard](screenshots/adminDashboard.png) | ![User Manage](screenshots/adminUserManage.png) | ![Product Update](screenshots/adminProductUpdate.png) |
+
+---
+
+## ✨ Features
+
+- **Multi-role authentication** — Admin, Designer, and Customer roles with bcrypt passwords
+- **Guest support** — Cart & favorites work without login (cookie-scoped per visitor)
+- **Designer booking system** — Book time slots with specific designers
+- **AJAX cart & favorites** — Instant toggle without page reload
+- **Admin panel** — Full control over users, designs, products, and bookings
+- **Designer dashboard** — Designers manage their own listings and bookings
+- **Responsive UI** — Works on all screen sizes
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Backend | PHP 7.4+ |
+| Database | MySQL / MariaDB (via PDO) |
+| Frontend | HTML, CSS, Vanilla JavaScript |
+| Server | Apache (XAMPP) |
+| Auth | bcrypt password hashing |
+
+---
+
+## ⚙️ Installation & Setup
+
+### Requirements
+- [XAMPP](https://www.apachefriends.org/) with PHP 7.4+ and MySQL
+
+### Step 1 — Clone the repository
+```bash
+git clone https://github.com/i240019-star/crystal-heaven.git
 ```
-C:\xampp\htdocs\crystal_heaven\
+Move the `crystal-heaven/` folder into your XAMPP `htdocs` directory:
+```
+C:\xampp\htdocs\crystal-heaven\
 ```
 
-(On macOS / Linux: `/Applications/XAMPP/htdocs/` or `/opt/lampp/htdocs/`)
-
-### Step 2 — Start XAMPP
-
-Open the XAMPP control panel and start **Apache** and **MySQL**.
-
-### Step 3 — (Optional) Adjust DB credentials
-
-Default XAMPP MySQL credentials are `root` / *(empty password)*.
-If yours differ, edit `includes/config.php`:
-
+### Step 2 — Configure the database
+Copy the example config file and fill in your credentials:
+```bash
+cp includes/config.example.php includes/config.php
+```
+Edit `includes/config.php`:
 ```php
 define('DB_HOST', '127.0.0.1');
 define('DB_NAME', 'crystal_heaven');
 define('DB_USER', 'root');
-define('DB_PASS', '');
+define('DB_PASS', '');  // your MySQL password
 ```
 
-### Step 4 — Run the installer
+### Step 3 — Import the database
+Open **phpMyAdmin** → Create a new database named `crystal_heaven` → **Import** → select `database/crystal_heaven.sql`
 
-Open **once** in your browser:
-
+### Step 4 — Run the app
+Start **Apache** and **MySQL** in XAMPP, then open:
 ```
-http://localhost/crystal_heaven/install.php
-```
-
-This will:
-1. Create the `crystal_heaven` database
-2. Create all tables
-3. Seed designers, designs, products and demo bookings
-4. Create the three demo accounts (password: `password123`)
-
-> ⚠️ **Delete `install.php`** afterwards for safety.
-
-#### Manual alternative (phpMyAdmin)
-
-If you prefer, open phpMyAdmin → **Import** → choose `database/crystal_heaven.sql`.
-Then create your users via the **Register** form on the site.
-
-### Step 5 — Open the app
-
-```
-http://localhost/crystal_heaven/
+http://localhost/crystal-heaven/
 ```
 
 ---
 
-## 3. Demo Accounts
+## 👤 Demo Accounts
 
-| Role     | Email              | Password      |
-|----------|--------------------|---------------|
-| Admin    | admin@ch.pk        | password123   |
-| Designer | designer@ch.pk     | password123   |
-| Customer | customer@ch.pk     | password123   |
-
----
-
-## 4. Pages
-
-| File                 | URL                        | Description                                 |
-|----------------------|----------------------------|---------------------------------------------|
-| `index.php`          | `/`                        | Home (hero, featured designs/products)      |
-| `explore.php`        | `/explore.php`             | Filterable design catalogue                 |
-| `design.php?id=...`  | `/design.php?id=1`         | Design detail page                          |
-| `shop.php`           | `/shop.php`                | Furniture & decor shop                      |
-| `designers.php`      | `/designers.php`           | Designer listings                           |
-| `booking.php?...`    | `/booking.php?designer_id=1` | Book a designer                          |
-| `favorites.php`      | `/favorites.php`           | Saved designs / products (per visitor)      |
-| `cart.php`           | `/cart.php`                | Shopping cart (per visitor)                 |
-| `login.php`          | `/login.php`               | Sign in / Register (Customer or Designer)   |
-| `logout.php`         | `/logout.php`              | Log out                                     |
-| `profile.php`        | `/profile.php`             | User profile + bookings                     |
-| `admin.php`          | `/admin.php`               | Admin panel (admin role only)               |
-| `designer_dash.php`  | `/designer_dash.php`       | Designer dashboard (designer role only)     |
-| `api/actions.php`    | `/api/actions.php`         | AJAX endpoint (cart / favorites toggle)     |
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@ch.pk | password123 |
+| Designer | designer@ch.pk | password123 |
+| Customer | customer@ch.pk | password123 |
 
 ---
 
-## 5. Folder Structure
+## 📁 Folder Structure
 
 ```
-crystal_heaven/
+crystal-heaven/
 ├── api/
-│   └── actions.php         # AJAX endpoints (cart + favorites)
+│   └── actions.php          # AJAX endpoints (cart + favorites)
 ├── assets/
-│   ├── css/style.css       # All styles (preserved from original)
-│   └── js/app.js           # Frontend glue (toast, cart/fav AJAX)
+│   ├── css/style.css        # All styles
+│   └── js/app.js            # Frontend JS (toast, AJAX)
 ├── database/
-│   └── crystal_heaven.sql  # Schema + seed data
+│   └── crystal_heaven.sql   # Full schema + seed data
 ├── includes/
-│   ├── config.php          # DB credentials
-│   ├── db.php              # PDO connection
-│   ├── auth.php            # Sessions, visitor token, helpers
-│   ├── header.php          # Shared site header / nav
-│   ├── footer.php          # Shared site footer
-│   └── cards.php           # Card render helpers (design / product / designer)
-├── index.php               # Pages (one per route)
-├── explore.php
-├── design.php
-├── shop.php
-├── designers.php
-├── booking.php
-├── favorites.php
-├── cart.php
-├── login.php
-├── logout.php
-├── profile.php
-├── admin.php
-├── designer_dash.php
-├── install.php             # One-click installer (delete after use)
+│   ├── config.example.php   # Config template (copy to config.php)
+│   ├── db.php               # PDO connection
+│   ├── auth.php             # Sessions, visitor token, helpers
+│   ├── header.php           # Shared header / nav
+│   ├── footer.php           # Shared footer
+│   └── cards.php            # Card render helpers
+├── screenshots/             # Project screenshots
+├── index.php                # Home page
+├── explore.php              # Design catalogue
+├── design.php               # Design detail
+├── shop.php                 # Furniture shop
+├── designers.php            # Designer listings
+├── booking.php              # Book a designer
+├── favorites.php            # Saved items
+├── cart.php                 # Shopping cart
+├── login.php                # Sign in / Register
+├── profile.php              # User profile & bookings
+├── admin.php                # Admin panel
+├── designer_dash.php        # Designer dashboard
 └── README.md
 ```
 
 ---
 
-## 6. How "per-visitor" Favorites & Cart Work
+## 🔄 How Per-Visitor Cart & Favorites Work
 
-- On first visit, a long-lived cookie `ch_visitor` is issued with a random token.
-- All `favorites` and `cart_items` rows are stored against that token.
-- When a user **logs in or registers**, their existing visitor cart and
-  favorites are automatically linked to their `user_id` (the cookie token
-  remains the canonical scope, so the same browser keeps the same items).
-- Two different visitors / browsers therefore have **completely independent**
-  favorites and carts.
+On first visit, a cookie `ch_visitor` is set with a unique token. All cart items and favorites are stored against this token — so guests can shop without an account. When they log in, their existing items are automatically linked to their account and carry over seamlessly.
 
 ---
 
-## 7. Database Schema (high level)
+## 🚀 Pages Overview
 
-- **users** — accounts (admin / designer / customer), bcrypt password hash
-- **designers** — designer profiles (linked to users.designer_id)
-- **designer_slots** — bookable time slots per designer
-- **designs** — interior design catalogue
-- **products** — shop products
-- **favorites** — visitor/user → (design|product) mapping
-- **cart_items** — visitor/user cart contents (with qty)
-- **bookings** — designer bookings (date, slot, service, status, amount)
-
-See `database/crystal_heaven.sql` for full DDL.
-
----
-
-## 8. Troubleshooting
-
-- **"Database connection failed"** → check `includes/config.php` matches your
-  XAMPP MySQL credentials, and that MySQL is running in the XAMPP panel.
-- **Blank page** → enable PHP error display: in `php.ini`, set
-  `display_errors = On`, then restart Apache.
-- **Login fails for demo accounts** → re-run `install.php` to reset the demo
-  users, or register a fresh account from the **Register** tab.
-- **Favorites / cart appear empty after login** → make sure cookies are
-  enabled (the visitor token is stored in a cookie).
+| Page | URL | Description |
+|------|-----|-------------|
+| Home | `/` | Hero, featured designs & products |
+| Explore | `/explore.php` | Filterable design catalogue |
+| Shop | `/shop.php` | Furniture & decor |
+| Designers | `/designers.php` | Designer listings |
+| Booking | `/booking.php?designer_id=1` | Book a designer |
+| Favourites | `/favorites.php` | Saved designs & products |
+| Cart | `/cart.php` | Shopping cart |
+| Profile | `/profile.php` | User profile & bookings |
+| Admin | `/admin.php` | Admin panel (admin only) |
+| Designer Dash | `/designer_dash.php` | Designer dashboard |
 
 ---
 
-## 9. Security Notes
+## 🐛 Troubleshooting
 
-This is an educational/demo project. For production use you should:
+**"Database connection failed"**
+→ Check `includes/config.php` credentials and make sure MySQL is running in XAMPP.
 
-- Delete `install.php`
-- Set a non-empty MySQL password
-- Add CSRF tokens to all POST forms
-- Serve over HTTPS and set `Secure` cookies
-- Validate / sanitize uploaded image URLs more strictly
-- Add rate limiting on login
+**Blank page**
+→ Enable error display in `php.ini`: set `display_errors = On`, restart Apache.
+
+**Login fails for demo accounts**
+→ Re-import `database/crystal_heaven.sql` to reset all demo data.
+
+**Cart/favorites empty after login**
+→ Make sure cookies are enabled in your browser.
 
 ---
 
-Enjoy! 🏛✨
+## 📝 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+Made with ❤️ by [Ayesha Faryal](https://github.com/i240019-star)
